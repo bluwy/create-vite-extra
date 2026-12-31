@@ -54,8 +54,8 @@ app.use('*all', async (req, res) => {
     const rendered = await render(url)
 
     const html = template
-      .replace(`<!--app-head-->`, rendered.head ?? '')
-      .replace(`<!--app-html-->`, rendered.body ?? '')
+      .replace(`<!--app-head-->`, () => rendered.head ?? '')
+      .replace(`<!--app-html-->`, () => rendered.body ?? '')
 
     res.status(200).set({ 'Content-Type': 'text/html' }).send(html)
   } catch (e) {
