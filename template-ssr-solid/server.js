@@ -57,8 +57,8 @@ app.use('*all', async (req, res) => {
     const head = (rendered.head ?? '') + generateHydrationScript()
 
     const html = template
-      .replace(`<!--app-head-->`, head)
-      .replace(`<!--app-html-->`, rendered.html ?? '')
+      .replace(`<!--app-head-->`, () => head)
+      .replace(`<!--app-html-->`, () => rendered.html ?? '')
 
     res.status(200).set({ 'Content-Type': 'text/html' }).send(html)
   } catch (e) {
